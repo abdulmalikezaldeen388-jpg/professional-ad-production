@@ -19,7 +19,7 @@ An open, reusable AI Agent Skill for producing agency-grade **social media & pro
   3. **Phase 2 (Deep Audit — Fix Everything First):** `hyperframes lint`, `hyperframes check`, scene snapshots, visual inspection, Arabic spelling/grammar/dialect proofreading, WCAG AA contrast check, safe-zone verification, and `credits.txt`.
   4. **Phase 3 (Launch):** Draft MP4 (`CRF 23`) verified via `ffprobe` + `ebur128` + frame strip → User OK → Final HQ MP4 (`--quality high`).
 - **Strict Cost & Privacy Rules:** Asks before using ANY paid API, **never uses Kokoro**, and **never stores or asks for secrets in chat**.
-- **Arabic / RTL Motion Engineering:** Whole-word animation only, `letter-spacing: 0`, unbroken Arabic logos, selective tashkeel for TTS vs clean display typography, and `--accent-dark` tokens for light-background contrast.
+- **Arabic / RTL Kinetic Typography:** Borderless flowing text (no background boxes/borders unless contrast strictly requires a soft scrim), interactive whole-word motion (scale pop/settle, spoken-word accent color shifts, animated underlines, mask reveals), `letter-spacing: 0`, unbroken Arabic logos, selective tashkeel for TTS vs clean display text, and `--accent-dark` tokens for light-background WCAG AA contrast.
 
 ---
 

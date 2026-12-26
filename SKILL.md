@@ -116,7 +116,7 @@ python3 scripts/ad_studio_cli.py init-project \
      --mp3-out ./my-ad/project/assets/audio_mix.mp3 \
      --output ./my-ad/transcript/mix_meta.json
    ```
-5. **Build HyperFrames Composition (`index.html`):** Lock every scene transition, card pop, tap ripple, and map ping directly to Whisper's exact word timestamps. Apply every rule in `references/arabic-motion-rules.md` (RTL, `letter-spacing: 0`, whole-word animation, unbroken logo, `--accent-dark` on light backgrounds for WCAG AA). Document all assets/licenses in `assets/credits.txt`. **Do NOT render video yet.**
+5. **Build HyperFrames Composition (`index.html`):** Lock every scene transition, card pop, tap ripple, and map ping directly to Whisper's exact word timestamps. Apply every rule in `references/arabic-motion-rules.md` — especially **borderless flowing text** (no background boxes/borders unless strictly needed for contrast, preferring soft scrims/shadows) and **interactive kinetic whole-word motion** (scale pop/settle, spoken-word color shifts, `clip-path`/lift reveals, animated underlines — NEVER static flat text, NEVER single-letter Arabic splits, `letter-spacing: 0`, unbroken logo, `--accent-dark` on light backgrounds for WCAG AA). Document all assets/licenses in `assets/credits.txt`. **Do NOT render video yet.**
 
 ### Phase 2: Deep Audit & Review (Wait for OK Before Render!)
 
@@ -173,3 +173,4 @@ Follow every item in `references/phase2-audit-checklist.md`:
 3. **Hand-drawing maps or using off-brand stock:** Always use Natural Earth GeoJSON for country borders and real captured brand screens/products for app ads.
 4. **Hidden DOM overlaps in multi-screen phone mockups:** Slide out and hide (`opacity: 0`) inactive screens so `hyperframes check` reports `0` layout overlap errors.
 5. **Unchecked TTS pronunciation or loudness:** Always run Whisper (`--lang ar`) on the final VO and `verify-mp4` on the actual encoded MP4 (`-14 LUFS`, peak `<= -1.0 dBFS`).
+6. **Boxed or static text:** Never trap headlines/captions inside unnecessary background boxes/borders or leave text static — keep it flowing borderless (scrim/shadow only for contrast) with expressive whole-word scale, color-highlight, and lift motion.

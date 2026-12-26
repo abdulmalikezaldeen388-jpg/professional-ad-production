@@ -44,3 +44,16 @@ Strict rules for Arabic motion-graphics ads rendered via HyperFrames + GSAP.
 ## 7. Maps & Geography
 - **Never hand-draw country outlines.** Download real Natural Earth 1:50m GeoJSON (`ne_50m_admin_0_countries.geojson`) and project with cosine-corrected Equirectangular projection (`scripts/ad_studio_cli.py country-map`).
 - Separate closely spaced city labels visually using `dx`/`dy`, `text-anchor` tweaks (remember RTL flips expectations inside SVG — verify visually in rendered PNGs!), and dark stroke halos (`paint-order: stroke; stroke: <bg-color>;`).
+
+## 8. Flowing Borderless & Interactive Kinetic Text (MANDATORY)
+- **No boxes/frames around text by default (`نصوص انسيابية بلا برواز`):** Let headlines, subtitles, and callouts float directly and seamlessly over the scene artwork — **do NOT wrap text in solid cards, borders, or pill badges** unless a button/CTA requires it OR a soft backdrop/scrim is strictly necessary to meet WCAG AA contrast over busy imagery.
+- **When contrast needs help on busy backgrounds:** prefer (in order):
+  1. Soft radial/linear gradient scrim behind that region of the frame (invisible edges, no box).
+  2. Subtle dark `text-shadow` / stroke halo matching the scene palette.
+  3. Only as a last resort, a very light frosted translucent chip (`rgba(...)` + soft blur, no harsh border).
+- **Interactive, expressive motion (never static flat text):** Do not just fade text in and leave it frozen. Choreograph **whole words or lines** dynamically with the voiceover beat:
+  - **Scale punch / spring:** pop emphasis words (`scale: 0.85 → 1.08 → 1.0`, `back.out(1.3)`), subtly contract/relax on beat exit.
+  - **Active color highlight:** shift spoken/key words from neutral white/navy to the brand accent color (or `--accent-dark` on light backgrounds) exactly as the narrator says them.
+  - **Layered motion:** combine `y` lift or `clip-path` wipe reveals, gentle settle drift, animated accent underlines (`scaleX: 0 → 1`), and brief specular shimmer on hero keywords/CTAs.
+  - **Always protect Arabic shaping:** apply transforms and color transitions strictly to whole-word `<span>` elements (keeping `letter-spacing: 0` and brand wordmarks as ONE unbroken piece).
+

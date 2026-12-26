@@ -23,6 +23,8 @@
   - Product/hero photography lighting (brighten overly dark editorial backgrounds so fabric/product detail shows cleanly).
   - No unwanted stock-photo text, logos, watermarks, masks, or off-brand colors.
   - Core headlines, CTA, and URL sit inside TikTok / Reels / Shorts bottom & side safe zones.
+  - **Flowing borderless text:** no unnecessary boxes, cards, borders, or pills around headlines/captions (use soft gradient scrims or subtle shadows only when contrast requires it).
+  - **Interactive kinetic typography:** key spoken words scale, settle, highlight in brand accent color, or animate smoothly in sync with the voice — never static flat text sitting idle.
   - Every frame feels layered, alive, and properly composed (no frozen/dead screens).
 
 ## 3. Linguistic, Brand & Truthfulness Audit
