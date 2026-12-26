@@ -20,6 +20,9 @@ file_names:
 
 # Professional Ad Production (`صناعة إعلانات احترافية`)
 
+> [!NOTE]
+> **Built for Google Antigravity / مخصَّصة لـ Antigravity:** This skill is specifically tailored for **Google Antigravity**'s skills ecosystem, multi-step workflow gates, secure credential cards, and companion skills.
+
 ## Overview
 
 A senior motion-designer and art-director workflow for building agency-grade social media and app-launch video ads (`9:16`, `16:9`, `1:1`, or `4:5`) with real captured brand assets, voice-locked choreography, accurate Natural Earth cartography, broadcast `-14 LUFS` audio, and a strict multi-gate QA process.

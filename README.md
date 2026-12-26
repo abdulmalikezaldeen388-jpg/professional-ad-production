@@ -1,5 +1,9 @@
 # Professional Ad Production (`صناعة إعلانات احترافية`)
 
+> **⚠️ Notice / تنبيه مهم:** This skill is specifically built and optimized for **Google Antigravity** (uses Antigravity's built-in skill conventions, workflow gates, `credentials` flow, and installed media/design skills). While its scripts can be adapted elsewhere, it is **intended for Antigravity**.
+>
+> **تنبيه:** هذه المهارة **مخصَّصة ومُصمَّمة خصيصاً لمنصّة Google Antigravity** وتعتمد على نظام المهارات وبوابات المراجعة والأدوات المرتبطة بها داخل Antigravity.
+
 An open, reusable AI Agent Skill for producing agency-grade **social media & product-launch video ads** (`9:16`, `16:9`, `1:1`, `4:5`) using **HyperFrames**, **GSAP**, **FFmpeg**, **Whisper**, and **voice-locked Arabic/RTL & bilingual motion graphics**.
 
 مهارة قابلة لإعادة الاستخدام لإنتاج **إعلانات فيديو احترافية** لمنصات التواصل والتطبيقات، مع **بوابة استلام إلزامية أولاً** (الصور، المراجع، طلب الإعلان، اللوغو، لقطات التطبيق، المدة، والجمهور المستهدف)، ثم **تجهيز كامل بدون رندر مباشر ← مراجعة وتدقيق شامل ← مسودة MP4 ← نسخة نهائية عالية الجودة**.
@@ -39,22 +43,22 @@ professional-ad-production/
 
 ## 🚀 Installation
 
-### Antigravity (Global)
+### Google Antigravity (Recommended / Primary)
 ```bash
-git clone https://github.com/<your-username>/professional-ad-production.git \
+git clone https://github.com/abdulmalikezaldeen388-jpg/professional-ad-production.git \
   ~/.gemini/config/skills/professional-ad-production
 ```
 
-### Claude Code (Global)
+### Project-local (Antigravity / Other Agents)
 ```bash
-git clone https://github.com/<your-username>/professional-ad-production.git \
-  ~/.claude/skills/professional-ad-production
+git clone https://github.com/abdulmalikezaldeen388-jpg/professional-ad-production.git \
+  .agents/skills/professional-ad-production
 ```
 
-### Project-local (Codex / Antigravity / OpenCode)
+### Claude Code (Optional Adaptation)
 ```bash
-git clone https://github.com/<your-username>/professional-ad-production.git \
-  .agents/skills/professional-ad-production
+git clone https://github.com/abdulmalikezaldeen388-jpg/professional-ad-production.git \
+  ~/.claude/skills/professional-ad-production
 ```
 
 ### Requirements
