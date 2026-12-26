@@ -1,0 +1,22 @@
+# Secrets & credentials
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+secrets.*
+
+# Build, temp & heavy media artifacts
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+renders/
+audio_tmp/
+tmp/
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.log

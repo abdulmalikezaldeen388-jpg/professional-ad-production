@@ -1,0 +1,111 @@
+# Professional Ad Production (`صناعة إعلانات احترافية`)
+
+An open, reusable AI Agent Skill for producing agency-grade **social media & product-launch video ads** (`9:16`, `16:9`, `1:1`, `4:5`) using **HyperFrames**, **GSAP**, **FFmpeg**, **Whisper**, and **voice-locked Arabic/RTL & bilingual motion graphics**.
+
+مهارة قابلة لإعادة الاستخدام لإنتاج **إعلانات فيديو احترافية** لمنصات التواصل والتطبيقات، مع **بوابة استلام إلزامية أولاً** (الصور، المراجع، طلب الإعلان، اللوغو، لقطات التطبيق، المدة، والجمهور المستهدف)، ثم **تجهيز كامل بدون رندر مباشر ← مراجعة وتدقيق شامل ← مسودة MP4 ← نسخة نهائية عالية الجودة**.
+
+---
+
+## ✨ Key Features / أبرز المزايا
+
+- **Mandatory Phase 0 Intake Gate:** Collects brief, goal/CTA, target audience, dialect/language, duration, logo, real app/product screenshots, visual references, and audio/cost preferences **before** designing a single frame.
+- **3-Phase Quality System:**
+  1. **Style Frames → OK:** Script + 3 distinct visual frames before full build.
+  2. **Phase 1 (Prepare — No Direct Render):** Real brand capture, local OFL fonts, accurate Natural Earth GeoJSON maps, studio-polished VO + Whisper `--lang ar` word timestamps, RMS-ducked `-14 LUFS` audio mix, and HyperFrames + GSAP timeline.
+  3. **Phase 2 (Deep Audit — Fix Everything First):** `hyperframes lint`, `hyperframes check`, scene snapshots, visual inspection, Arabic spelling/grammar/dialect proofreading, WCAG AA contrast check, safe-zone verification, and `credits.txt`.
+  4. **Phase 3 (Launch):** Draft MP4 (`CRF 23`) verified via `ffprobe` + `ebur128` + frame strip → User OK → Final HQ MP4 (`--quality high`).
+- **Strict Cost & Privacy Rules:** Asks before using ANY paid API, **never uses Kokoro**, and **never stores or asks for secrets in chat**.
+- **Arabic / RTL Motion Engineering:** Whole-word animation only, `letter-spacing: 0`, unbroken Arabic logos, selective tashkeel for TTS vs clean display typography, and `--accent-dark` tokens for light-background contrast.
+
+---
+
+## 📁 Repository Structure
+
+```text
+professional-ad-production/
+├── SKILL.md                             # Main agent instructions & workflow gates
+├── README.md                            # Bilingual documentation (EN / AR)
+├── assets/
+│   └── intake-template.md               # Phase 0 mandatory user intake form (AR + EN)
+├── references/
+│   ├── arabic-motion-rules.md           # RTL, fonts, tashkeel, contrast & Whisper ar rules
+│   ├── phase2-audit-checklist.md        # Complete Phase 2 technical/visual/linguistic checklist
+│   └── audio-and-cost-policy.md         # Voiceover priority, EQ/ducking & paid-API policy
+└── scripts/
+    └── ad_studio_cli.py                 # Reusable multi-command CLI toolkit (no hardcoded secrets)
+```
+
+---
+
+## 🚀 Installation
+
+### Antigravity (Global)
+```bash
+git clone https://github.com/<your-username>/professional-ad-production.git \
+  ~/.gemini/config/skills/professional-ad-production
+```
+
+### Claude Code (Global)
+```bash
+git clone https://github.com/<your-username>/professional-ad-production.git \
+  ~/.claude/skills/professional-ad-production
+```
+
+### Project-local (Codex / Antigravity / OpenCode)
+```bash
+git clone https://github.com/<your-username>/professional-ad-production.git \
+  .agents/skills/professional-ad-production
+```
+
+### Requirements
+- `node` + `hyperframes` (`npx hyperframes doctor`)
+- `ffmpeg` & `ffprobe`
+- `python3 >= 3.10` (`numpy` for `mix-audio`, or run via `uv run scripts/ad_studio_cli.py`)
+- `faster-whisper` (`--model small --language ar`)
+- Optional: `edge-tts` (free) or `GEMINI_API_KEY` env var (only when user approves Gemini 3.8 Flash TTS)
+
+---
+
+## 🛠 CLI Toolkit (`scripts/ad_studio_cli.py`)
+
+```bash
+# 1. Scaffold a new ad project + intake.json + credits.txt
+python3 scripts/ad_studio_cli.py init-project \
+  --dir ./my-ad/project --brand "MyBrand" --duration 25 --aspect 9:16
+
+# 2. (Optional, user-approved) Synthesize voiceover via Gemini 3.8 Flash TTS
+export GEMINI_API_KEY="..."   # Never commit or paste in chat
+python3 scripts/ad_studio_cli.py gemini-tts \
+  --text-file ./vo_script.txt --voice Charon \
+  --style "warm, energetic, confident commercial voiceover" \
+  --audio-out ./assets/voice_raw.wav --output ./transcript/tts_meta.json
+
+# 3. Trim silences + gentle broadcast vocal EQ/compression
+python3 scripts/ad_studio_cli.py polish-voice \
+  --input ./assets/voice_raw.wav --audio-out ./assets/voice_clean.wav \
+  --atempo 1.05 --output ./transcript/polish_meta.json
+
+# 4. Generate accurate Natural Earth 1:50m country SVG map + city pins
+python3 scripts/ad_studio_cli.py country-map \
+  --country Libya --cities ./cities.json --output ./assets/country_map.json
+
+# 5. Mix voice + RMS-ducked music + SFX cues to -14 LUFS 48kHz stereo
+python3 scripts/ad_studio_cli.py mix-audio \
+  --voice ./assets/voice_clean.wav --music ./assets/music/bg.mp3 \
+  --sfx-cues ./sfx_cues.json --duration 25.0 \
+  --wav-out ./assets/audio_mix.wav --mp3-out ./assets/audio_mix.mp3 \
+  --output ./transcript/mix_meta.json
+
+# 6. Verify encoded MP4 (ffprobe + ebur128 + 12-frame strip + outro thumb)
+python3 scripts/ad_studio_cli.py verify-mp4 \
+  --mp4 ./renders/ad_final.mp4 --out-dir ./renders/verify \
+  --output ./renders/verify/report.json
+```
+
+---
+
+## 🔒 Security Note
+This repository contains **zero** API keys, credentials, private client screenshots, or rendered media. All API keys must be supplied solely through environment variables at runtime.
+
+## License
+MIT
