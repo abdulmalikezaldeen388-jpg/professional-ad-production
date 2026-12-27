@@ -16,6 +16,7 @@ file_names:
   - references/phase2-audit-checklist.md
   - references/audio-and-cost-policy.md
   - scripts/ad_studio_cli.py
+  - scripts/freellm_helper.py
 ---
 
 # Professional Ad Production (`صناعة إعلانات احترافية`)
@@ -159,6 +160,9 @@ Follow every item in `references/phase2-audit-checklist.md`:
 | `mix-audio` | RMS-ducked music + SFX cues → `-14 LUFS` | `--voice`, `--music`, `--sfx-cues`, `--duration`, `--wav-out`, `--output` |
 | `country-map` | Natural Earth 1:50m GeoJSON → SVG paths | `--country`, `--cities`, `--width`, `--height`, `--output` |
 | `verify-mp4` | `ffprobe` + `ebur128` + 12-frame strip + thumb | `--mp4`, `--out-dir`, `--output` |
+| `freellm_helper.py` | Optional FreeLLMAPI `/v1` router (`models`, `chat`, `image`) | `--env-file`, `--model`, `--max-tokens`, `--size`, `--image-out`, `--output` |
+
+> **FreeLLMAPI Sidecar Tip:** Use `scripts/freellm_helper.py` (pointing to a local `http://127.0.0.1:3001` FreeLLMAPI container) for zero-cost hook drafts, secondary proofreading, and concept background images (`--max-tokens 900+` for reasoning models like `kilo-auto`). Keep `Gemini 3.8 Flash TTS` or `Edge TTS` for Arabic voiceover — never rely on unverified keyless `/v1/audio/speech` for Arabic narration.
 
 ## Rate Limiting & Error Handling
 

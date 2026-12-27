@@ -32,3 +32,12 @@
 ## 4. Royalty-Free Music & SFX
 - Use only commercial-safe, watermark-free audio (`CC0` like Kenney UI / Mixkit free / skill library, or `CC BY 4.0` like Kevin MacLeod / Incompetech with required attribution in `credits.txt`).
 - Never use placeholder audio or silently skip failed downloads — tell the user immediately if a download fails.
+
+## 5. Optional FreeLLMAPI Sidecar (Free OpenAI-Compatible Router)
+When running a local FreeLLMAPI router (`https://github.com/tashfeenahmed/freellmapi` on `http://127.0.0.1:3001`), use `scripts/freellm_helper.py` as a **zero-cost helper**, with these verified best practices:
+- **Best use cases:** Hook/script brainstorming & secondary Phase 2 proofreading (`chat`), free concept/texture backgrounds (`image` at `512x512` on keyless AI Horde or higher once Cloudflare/image keys are added), and `/v1/videos/generations` once free video provider keys are added.
+- **Reasoning models need token headroom:** Keyless routers like `kilo-auto` spend reasoning tokens before answering — pass `--max-tokens 900+` to avoid empty completions (`finish_reason=length`).
+- **Avoid keyless `/v1/audio/speech` for Arabic narration:** Always verify any TTS audio with Whisper (`--language ar`). Stick to `Gemini 3.8 Flash TTS` (user-approved) or `Edge TTS` for reliable Arabic voiceovers.
+- **Avoid sending private data:** Free tiers may log prompts; never send secret keys, unreleased client campaigns, or sensitive brand assets.
+- **Upgrade reliability for free:** Adding your own free-tier API keys (`Groq`, `OpenRouter`, `Cerebras`, `Mistral`, `Cloudflare`, `Google AI Studio`) inside FreeLLMAPI unlocks faster models and avoids shared-IP `429` cooldowns.
+

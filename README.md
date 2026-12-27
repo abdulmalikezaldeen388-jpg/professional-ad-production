@@ -36,7 +36,8 @@ professional-ad-production/
 │   ├── phase2-audit-checklist.md        # Complete Phase 2 technical/visual/linguistic checklist
 │   └── audio-and-cost-policy.md         # Voiceover priority, EQ/ducking & paid-API policy
 └── scripts/
-    └── ad_studio_cli.py                 # Reusable multi-command CLI toolkit (no hardcoded secrets)
+    ├── ad_studio_cli.py                 # Reusable multi-command CLI toolkit (no hardcoded secrets)
+    └── freellm_helper.py                # Optional FreeLLMAPI /v1 helper (hooks, copy QA, images)
 ```
 
 ---
