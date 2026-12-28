@@ -18,8 +18,10 @@ An open, reusable AI Agent Skill for producing agency-grade **social media & pro
   2. **Phase 1 (Prepare — No Direct Render):** Real brand capture, local OFL fonts, accurate Natural Earth GeoJSON maps, studio-polished VO + Whisper `--lang ar` word timestamps, RMS-ducked `-14 LUFS` audio mix, and HyperFrames + GSAP timeline.
   3. **Phase 2 (Deep Audit — Fix Everything First):** `hyperframes lint`, `hyperframes check`, scene snapshots, visual inspection, Arabic spelling/grammar/dialect proofreading, WCAG AA contrast check, safe-zone verification, and `credits.txt`.
   4. **Phase 3 (Launch):** Draft MP4 (`CRF 23`) verified via `ffprobe` + `ebur128` + frame strip → User OK → Final HQ MP4 (`--quality high`).
+- **Smart Incomplete-Prompt Resolver & Blueprint (`references/smart-workflow-blueprint.md`):** Even if a brief is short/incomplete, infers safe technical defaults, asks only blocking brand/offer/asset questions in one short batch, probes video/TTS APIs once fast (`<5s` raw HTTP) to avoid hanging retry loops, routes raw clips to `reel-from-clip`, and pivots cleanly to a **`$0` 2.5D Multi-Frame HyperFrames backbone** whenever paid video quotas are unavailable.
+- **Token-Lean Execution:** Fresh chat per ad, `FreeLLMAPI` offloading for hooks/copy QA, **1 consolidated contact sheet** per audit round (re-snapshot only edited frames), and compact Python JSON summaries.
 - **Strict Cost & Privacy Rules:** Asks before using ANY paid API, **never uses Kokoro**, and **never stores or asks for secrets in chat**.
-- **Arabic / RTL Kinetic Typography:** Borderless flowing text (no background boxes/borders unless contrast strictly requires a soft scrim), interactive whole-word motion (scale pop/settle, spoken-word accent color shifts, animated underlines, mask reveals), `letter-spacing: 0`, unbroken Arabic logos, selective tashkeel for TTS vs clean display text, and `--accent-dark` tokens for light-background WCAG AA contrast.
+- **Arabic / RTL Kinetic Typography:** Borderless flowing text (no background boxes/borders unless contrast strictly requires a soft scrim), interactive whole-word motion (scale pop/settle, spoken-word accent color shifts, animated underlines, mask reveals), `letter-spacing: 0`, unbroken Arabic logos, selective tashkeel for TTS vs clean display text, and `--accent-dark` / deeper CTA gradients for WCAG AA contrast.
 
 ---
 
@@ -32,9 +34,10 @@ professional-ad-production/
 ├── assets/
 │   └── intake-template.md               # Phase 0 mandatory user intake form (AR + EN)
 ├── references/
+│   ├── smart-workflow-blueprint.md      # Decision flowchart, incomplete-prompt resolver & token-lean guide
 │   ├── arabic-motion-rules.md           # RTL, fonts, tashkeel, contrast & Whisper ar rules
 │   ├── phase2-audit-checklist.md        # Complete Phase 2 technical/visual/linguistic checklist
-│   └── audio-and-cost-policy.md         # Voiceover priority, EQ/ducking & paid-API policy
+│   └── audio-and-cost-policy.md         # Voiceover priority, EQ/ducking, probes & paid-API policy
 └── scripts/
     ├── ad_studio_cli.py                 # Reusable multi-command CLI toolkit (no hardcoded secrets)
     └── freellm_helper.py                # Optional FreeLLMAPI /v1 helper (hooks, copy QA, images)

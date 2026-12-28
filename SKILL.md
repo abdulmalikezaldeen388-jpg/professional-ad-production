@@ -28,7 +28,9 @@ file_names:
 
 A senior motion-designer and art-director workflow for building agency-grade social media and app-launch video ads (`9:16`, `16:9`, `1:1`, or `4:5`) with real captured brand assets, voice-locked choreography, accurate Natural Earth cartography, broadcast `-14 LUFS` audio, and a strict multi-gate QA process.
 
-**Core Philosophy:** Collect everything upfront (**Phase 0**), prepare completely without rushing to render (**Phase 1**), deeply audit technical, visual, linguistic, and audio details (**Phase 2**), then launch **Draft → Approval → Final High-Quality MP4** (**Phase 3**).
+**Core Philosophy:** Collect essentials upfront (**Phase 0** — inferring safe defaults if a prompt is brief), probe APIs once fast, prepare completely without rushing to render (**Phase 1**), deeply audit technical, visual, linguistic, and audio details (**Phase 2**), then launch **Draft → Approval → Final High-Quality MP4** (**Phase 3**).
+
+> **Blueprint & Routing:** Read `references/smart-workflow-blueprint.md` for the full decision flowchart, incomplete-prompt resolver, "why every rule works" lessons, and token-lean starter prompts. For turning **raw talking-head footage (`clip.mp4`)** into a `<45s` `9:16` reel, route to the sibling `reel-from-clip` skill instead.
 
 ## Dependencies
 
@@ -45,14 +47,16 @@ Reuse these installed skills rather than reimplementing their capabilities:
 > [!IMPORTANT]
 > **Hard Rules:**
 > 1. **ALWAYS speak in the user's language** (Arabic if the user writes in Arabic).
-> 2. **NEVER skip Phase 0 Intake.** Collect images, references, brief, logo, app screenshots, duration, and target audience FIRST before planning or coding.
-> 3. **ASK before using ANY paid API** (Gemini TTS, ElevenLabs, stock purchases). **NEVER use Kokoro.**
-> 4. **NEVER invent prices, offers, or features** unless the user explicitly approves demo UI/placeholder data (and disclose it in the audit report + `credits.txt`).
-> 5. **NEVER jump directly to final render** — always pass Phase 1 → Phase 2 Audit → Draft MP4 → User OK → Final `--quality high`.
+> 2. **NEVER skip Phase 0 Intake** — for incomplete prompts, use the **Smart Prompt-Gap Resolver** (`references/smart-workflow-blueprint.md`): infer safe technical defaults (`9:16`, `Cairo`/`IBM Plex Sans Arabic`, `-14 LUFS`, `$0` 2.5D fallback) and ask ONLY genuinely blocking brand/offer/asset items in **one short batch**.
+> 3. **ASK before using ANY paid API** (Gemini Omni/TTS, ElevenLabs, Kling credits, stock purchases). **NEVER use Kokoro.**
+> 4. **SINGLE-SHOT CAPABILITY PROBE (`<5s`):** Before writing full external AI video/TTS batch pipelines, run one fast raw-HTTP check on quota/auth (avoid SDK retry loops hanging 600s on `HTTP 429 limit: 0`; verify `HF_TOKEN` starts with `hf_` and passes `whoami-v2`; check Kling credits). If unavailable, disclose transparently and pivot straight to the `$0` **2.5D Multi-Frame HyperFrames backbone**.
+> 5. **TOKEN-LEAN EXECUTION:** Recommend a fresh chat per ad; offload hook brainstorming & secondary Arabic copy QA to `FreeLLMAPI` when running; inspect **1 consolidated contact sheet** per audit round (re-snapshot ONLY changed scenes on fixes); summarize check JSONs via Python rather than dumping raw logs.
+> 6. **NEVER invent prices, offers, or features** unless the user explicitly approves demo UI/placeholder data (and disclose it in the audit report + `credits.txt`).
+> 7. **NEVER jump directly to final render** — always pass Phase 1 → Phase 2 Audit → Draft MP4 → User OK → Final `--quality high`.
 
-### Phase 0: Mandatory User Intake (DO THIS FIRST!)
+### Phase 0: Mandatory User Intake (Smart Gap Resolver)
 
-Read `assets/intake-template.md` and ask the user upfront for every missing item before writing a script, choosing a style, or generating assets:
+Read `assets/intake-template.md` and `references/smart-workflow-blueprint.md` §2. Ask the user upfront in **one concise batch** for any missing blocking item before writing a script, choosing a style, or generating assets:
 
 1. **Ad Request & Goal:** Product/app/service, core message, CTA, website URL, and any exact lines to keep verbatim.
 2. **Target Audience, Dialect & Mood:** Age/location/interests, language or dialect (e.g. Libyan, Gulf, Egyptian, MSA, English), mood/energy.
@@ -117,7 +121,11 @@ python3 scripts/ad_studio_cli.py init-project \
      --mp3-out ./my-ad/project/assets/audio_mix.mp3 \
      --output ./my-ad/transcript/mix_meta.json
    ```
-5. **Build HyperFrames Composition (`index.html`):** Lock every scene transition, card pop, tap ripple, and map ping directly to Whisper's exact word timestamps. Apply every rule in `references/arabic-motion-rules.md` — especially **borderless flowing text** (no background boxes/borders unless strictly needed for contrast, preferring soft scrims/shadows) and **interactive kinetic whole-word motion** (scale pop/settle, spoken-word color shifts, `clip-path`/lift reveals, animated underlines — NEVER static flat text, NEVER single-letter Arabic splits, `letter-spacing: 0`, unbroken logo, `--accent-dark` on light backgrounds for WCAG AA). Document all assets/licenses in `assets/credits.txt`. **Do NOT render video yet.**
+5. **Build HyperFrames Composition (`index.html`):**
+   - **Measure first, never guess coordinates:** Overlay a quick `100–200px` coordinate grid + safe-zone lines (`14%` top / `35%` bottom when required / `6%` sides) on hero/exploded keyframes before placing SVG leader lines, 3D UI cards, or headlines so faces, LEDs, and caps stay unobstructed.
+   - **2.5D Multi-Frame Fallback (`$0`):** When AI video APIs are unavailable/capped, pair pixel-aligned keyframes with GSAP `clip-path` wave wipes (e.g. `real → 2D → real`), continuous vortex zoom/rotation, deterministic seeded particles (no `Math.random()`), and magnetic scale-snaps. Always feather scrims (`0 → max → 0`) and masked edges so zero hard seams appear.
+   - **Voice-locked & Arabic-safe:** Lock every transition, card pop, tap ripple, and map ping to Whisper's exact word timestamps. Apply every rule in `references/arabic-motion-rules.md` — **borderless flowing text** (soft scrims/shadows only for contrast), **interactive kinetic whole-word motion**, `letter-spacing: 0`, unbroken vector Arabic logos (never trust AI-generated Arabic text inside images!), **no duplicate bottom captions** on scenes whose hero kinetic type already displays the VO verbatim, and `--accent-dark` / deeper CTA gradients for WCAG AA.
+   - Document all actual assets/licenses and any API disclosures honestly in `assets/credits.txt`. **Do NOT render video yet.**
 
 ### Phase 2: Deep Audit & Review (Wait for OK Before Render!)
 

@@ -13,16 +13,19 @@
   - **Audio:** `0 errors, 0 warnings`.
   - **Craft:** document any `line_unread` / `text_below_floor` warnings honestly (e.g., tight 22–25s social reel pacing or small internal mock-phone UI labels).
 
-## 2. Visual Frame Inspection (Every Scene)
-- Capture snapshots across **every scene and key transition** (`hyperframes snapshot --at ... --output ...`).
-- Inspect full contact sheets **and** zoomed full-res frames for tricky visuals (maps, checkout UI, Arabic wordmarks, small pills).
+## 2. Visual Frame Inspection (Token-Lean Contact Sheet)
+- Capture **1 consolidated contact sheet** covering every scene and key transition (`hyperframes snapshot --at ...`) — avoid opening 15+ full-resolution PNGs to save vision tokens. On Round 2 fixes, **re-snapshot ONLY the modified timestamps**.
 - Check specifically:
-  - Broken or disconnected Arabic glyphs?
-  - Overlapping text, cards, pins, or map labels (especially dense coastal cities)?
-  - Active tab highlight matches the displayed mock app screen (e.g. Cart vs Orders)?
+  - Broken or disconnected Arabic glyphs (especially AI-generated text inside images — prefer crisp HyperFrames vector wordmarks!).
+  - **Character & product constants:** sleeve stripes on the correct arm (LEFT arm = viewer's RIGHT when facing camera), watch on the correct wrist, natural 5 fingers, consistent product screen/color/logo across all shots.
+  - **Zero duplicate text:** skip bottom captions on scenes whose hero kinetic type already displays the spoken line verbatim.
+  - **Feathered scrims & clean edges:** no hard rectangle cutoff on gradient scrims across subjects; no visible border seams on scaled images (use CSS `mask-image` matching root background).
+  - **Coordinate precision:** SVG leader-line dots land dead-center on actual components/pins (verified via pixel grid), keeping faces, screens, and caps unobstructed.
+  - Overlapping text, cards, pins, or map labels (especially dense coastal cities).
+  - Active tab highlight matches the displayed mock app screen (e.g. Cart vs Orders).
   - Product/hero photography lighting (brighten overly dark editorial backgrounds so fabric/product detail shows cleanly).
   - No unwanted stock-photo text, logos, watermarks, masks, or off-brand colors.
-  - Core headlines, CTA, and URL sit inside TikTok / Reels / Shorts bottom & side safe zones.
+  - Core headlines, CTA, and URL sit inside TikTok / Reels / Shorts bottom & side safe zones (or stricter brief margins such as top `14%`, bottom `35%`, sides `6%`).
   - **Flowing borderless text:** no unnecessary boxes, cards, borders, or pills around headlines/captions (use soft gradient scrims or subtle shadows only when contrast requires it).
   - **Interactive kinetic typography:** key spoken words scale, settle, highlight in brand accent color, or animate smoothly in sync with the voice — never static flat text sitting idle.
   - Every frame feels layered, alive, and properly composed (no frozen/dead screens).

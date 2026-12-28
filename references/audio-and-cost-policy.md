@@ -11,7 +11,12 @@
    - Reliable prebuilt voices: `Charon` (warm, confident, authoritative — great for luxury/editorial/general ads), `Puck` (upbeat, youthful — great for fast retail/social ads), `Kore` (crisp firm female), `Sulafat` (warm female).
    - Put only verbatim transcript text in `input[].content[].text` (with selective accurate tashkeel and optional inline `<short pause>` tags).
    - Put short delivery direction in `annotations[].style` (e.g. `"upbeat, warm, energetic modern commercial voiceover, crisp clear articulation"`). Never put `Say excitedly:` prefixes inside `text`.
-   - Default documented safety: keep requests minimal (synthesize full ad in 1 call when possible, max 1–2 targeted polish takes).
+   - Default documented safety: **synthesize the full ad in 1 cohesive take** (respects Free Tier `3 RPM` limits and keeps voice tone uniform), slice cleanly per scene at `ffmpeg silencedetect` pauses, audit every word with Whisper (`--lang ar`), and re-record **only** the 1–2 weak/rushed phrases rather than hammering 8 separate API calls.
+   - **Pre-flight Video/Audio Probe (`<5s`):** Before writing full batch pipelines, run one fast raw-HTTP check:
+     - **Gemini Omni (`gemini-omni-1.2-flash`):** verify status isn't `HTTP 429 (limit: 0 on Free Tier)` — avoid SDK auto-retry loops hanging 600s!
+     - **Hugging Face Spaces (`LTX-Video`):** verify `HF_TOKEN` starts with `hf_` and passes `/api/whoami-v2` (`200`) before assuming personal ZeroGPU quota.
+     - **Kling AI MCP:** query remaining credits (`0.0` → skip!).
+     - If all external video engines are capped, pivot transparently to the `$0` **2.5D Multi-Frame HyperFrames backbone**.
 3. **Free Neural Fallback (`Edge TTS`):** When no `voice.mp3` is provided and no paid API is approved.
    - Useful Arabic voices: `ar-LY-OmarNeural` / `ar-LY-ImanNeural` (Libyan), `ar-SA-HamedNeural` / `ar-SA-ZariyahNeural` (Saudi/Gulf), `ar-EG-ShakirNeural` / `ar-EG-SalmaNeural` (Egyptian), `ar-AE-HamdanNeural` / `ar-AE-FatimaNeural` (Emirati), `ar-TN-HediNeural` / `ar-TN-ReemNeural` (Tunisian).
    - Keep rate moderate (`+0%` to `+12%`; avoid pushing `+18%+` unless needed, as speed blurs consonants).
