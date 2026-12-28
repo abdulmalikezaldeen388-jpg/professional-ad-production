@@ -30,7 +30,10 @@ A senior motion-designer and art-director workflow for building agency-grade soc
 
 **Core Philosophy:** Collect essentials upfront (**Phase 0** — inferring safe defaults if a prompt is brief), probe APIs once fast, prepare completely without rushing to render (**Phase 1**), deeply audit technical, visual, linguistic, and audio details (**Phase 2**), then launch **Draft → Approval → Final High-Quality MP4** (**Phase 3**).
 
-> **Blueprint & Routing:** Read `references/smart-workflow-blueprint.md` for the full decision flowchart, incomplete-prompt resolver, "why every rule works" lessons, and token-lean starter prompts. For turning **raw talking-head footage (`clip.mp4`)** into a `<45s` `9:16` reel, route to the sibling `reel-from-clip` skill instead.
+> **Two Video Design Tracks (`تقسيم تصميم الفيديو`):**
+> - **Track 1 — تصميم إعلانات (Ad Design):** Product, app, and brand commercials (`9:16` / `16:9` / `1:1` / `4:5`, `15–40s`) → run this full gated workflow (`Phase 0 → Style Frames → Phase 1 → Phase 2 Audit → Phase 3 Draft/HQ MP4`).
+> - **Track 2 — فيديوهات ريلز (Reels Videos):** Short-form vertical creator/tip/story reels under `45s` (`clip.mp4` or short script) → route to the sibling **`reel-from-clip`** workflow (`FFmpeg pause/filler cuts + Whisper ar re-transcription → Plan OK → 0–3s hook + word-by-word captions + simple motion graphics → Preview OK → reel.mp4 HQ`).
+> - Read `references/smart-workflow-blueprint.md` for the full side-by-side comparison, decision flowchart, incomplete-prompt resolver, "why every rule works" lessons, and token-lean starter prompts. If the user's request is ambiguous between Ad and Reel, ask that single question first.
 
 ## Dependencies
 

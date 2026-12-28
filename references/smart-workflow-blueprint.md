@@ -4,13 +4,27 @@
 
 ---
 
-## 1. End-to-End Decision & Production Blueprint
+## 1. Two-Track Video Design Architecture (`تقسيم تصميم الفيديو إلى مسارين`)
+
+Every request is classified first into **ONE of two distinct video-design tracks** — even when the prompt is short or incomplete:
+
+| Feature | Track 1: **تصميم إعلانات** (Ad Design) | Track 2: **فيديوهات ريلز** (Reels Videos) |
+| --- | --- | --- |
+| **Best for** | Product, app, brand, and service commercials (Trendo, Aura, NABD) | Talking-head clips (`clip.mp4`), tips, storytelling, educational/creator shorts |
+| **Skill / Engine** | `professional-ad-production` | `reel-from-clip` (linked sibling workflow) |
+| **Format & Length** | `9:16`, `16:9`, `1:1`, or `4:5` · usually `15–40s` | Strictly vertical `9:16` (`1080×1920`) · **under `45s`** |
+| **Primary Input** | Brand brief, logo, real screenshots/product photos, references | Raw `clip.mp4` + `[topic]` *(or short hook/script if no raw clip)* |
+| **Editing Style** | Style frames, 3D UI cards, exploded callouts, accurate maps, 2.5D/AI cinema, `120 BPM` beat-locked music & drop | Jump-cut pauses/fillers/bad takes (`silencedetect`), speaker reframe, **0–3s hook**, active **word-by-word captions**, simple key-point motion graphics |
+| **Mandatory Gates** | Intake → Style Frames → Phase 1 Build → Phase 2 Audit → Draft → HQ MP4 | Inspect/Transcribe → **Plan OK** → Cut + Build + Preview OK → **`reel.mp4` HQ** |
+| **Shared Rules** | Arabic RTL, `letter-spacing: 0`, whole-word interactive kinetic text (borderless unless contrast needs scrim), Whisper `--lang ar`, `-14 LUFS`, peak `<= -1.0 dBFS`, no Kokoro, token-lean contact sheet | Same! |
+
+> **Ambiguous prompt rule:** If it's unclear whether the user wants a **commercial ad (إعلان)** or a **social reel (ريلز)**, ask that **one single question** first before designing.
 
 ```mermaid
 flowchart TD
-    A["User Request (Complete or Incomplete)"] --> B{"What kind of input?"}
-    B -->|"Raw footage (clip.mp4)"| R["Route to reel-from-clip skill\n(FFmpeg cuts + Whisper ar + <45s 9:16)"]
-    B -->|"Product / App / Brand Ad"| C["Smart Prompt-Gap Resolver\n(Infer safe defaults; ask ONLY blocking gaps in 1 batch)"]
+    A["User Request (Complete or Incomplete)"] --> B{"Which Video Design Track?"}
+    B -->|"Track 2: فيديوهات ريلز\n(clip.mp4 / tips / creator short <45s)"| R["Track 2: reel-from-clip\nFFmpeg cuts + Whisper ar -> Plan OK\n-> 0-3s hook + captions + Preview OK -> reel.mp4"]
+    B -->|"Track 1: تصميم إعلانات\n(product / app / brand commercial)"| C["Track 1: Smart Prompt-Gap Resolver\n(Infer safe defaults; ask ONLY blocking gaps in 1 batch)"]
     C --> D["Single-Shot Capability Probe (<5s)\nCheck env vars + raw HTTP quota before coding"]
     D --> E{"Video Generation Engine"}
     E -->|"Gemini Omni HTTP 200\n(Paid Tier)"| E1["Generate AI clips\n(omni_gen.py + verified refs)"]
@@ -34,16 +48,17 @@ flowchart TD
 
 ## 2. Smart Prompt-Gap Resolver (كيف تتصرف لو كان البرومبت ناقصاً)
 
-Do **not** stall waiting for a textbook 15-field form AND do **not** hallucinate prices, features, or fake logos. Apply this exact 3-bucket triage:
+Apply this triage to **Track 1 (إعلانات)** — for **Track 2 (ريلز)**, ask only for `clip.mp4` + `[topic]` (and target dialect if unclear). Do **not** stall waiting for a textbook 15-field form AND do **not** hallucinate prices, features, or fake logos:
 
 | Missing Info | Safe Action |
 | --- | --- |
+| **Track (إعلان vs ريلز)** | Infer from input (`clip.mp4` → Reels; product/app/logo → Ad). Ask **1 short question** only if ambiguous. |
 | **Product / Goal / Real Brand Assets** (logo, app screenshots, URL, required offer/lines) | **BLOCK & ASK in ONE short batch** — never invent prices, stats, offers, or logos. |
 | **Language & Dialect** | Match the user's message language/dialect (Arabic message → Arabic reply; Libyan phrasing → Libyan Arabic VO with clean unvowelled on-screen copy unless tashkeel is requested). |
-| **Aspect Ratio & Duration** | Infer smart defaults (`1080×1920` `9:16` vertical, `22–30s` for social ads; `40s` only when brief specifies; `±2–3s` flex for natural VO pacing). Confirm briefly in the plan. |
+| **Aspect Ratio & Duration** | Infer smart defaults (`1080×1920` `9:16` vertical, `22–30s` for ads, `<45s` for reels; `±2–3s` flex for natural VO pacing). Confirm briefly in the plan. |
 | **Fonts & Safe Margins** | Default to bundled OFL `Cairo` (display hooks) + `IBM Plex Sans Arabic` (UI/labels). Enforce strict safe box (`top >= 14%`, `bottom >= 35%` when specified, else TikTok/Reels/Shorts safe area; `sides >= 6%`). |
 | **Color Palette (if none supplied)** | Capture from brand URL/logo first. Otherwise propose a max-3-color palette (`dark primary`, `high-energy accent`, `clean neutral`) + `--accent-dark` for WCAG AA on light surfaces. |
-| **Audio / Voiceover Choice** | Prefer `assets/voice.mp3` if present. Otherwise check `GEMINI_API_KEY` (`gemini-3.8-flash-tts`, ask before paid calls) or free `Edge TTS`. **Never use Kokoro for Arabic.** |
+| **Audio / Voiceover Choice** | Prefer `assets/voice.mp3` (or raw clip audio for Reels) if present. Otherwise check `GEMINI_API_KEY` (`gemini-3.8-flash-tts`, ask before paid calls) or free `Edge TTS`. **Never use Kokoro for Arabic.** |
 | **Music & SFX** | Synthesize copyright-free beat-locked track (e.g. `120 BPM` with explicit drop on hero reveal) or use free CC0/CC BY library SFX; always duck under speech to `-14 LUFS`, peak `<= -1.0 dBFS`. |
 | **Video Engine (AI Video vs 2.5D)** | Run the **5-second single-shot probe** first. If paid/credit video APIs are unavailable, state it transparently and default to the **`$0` 2.5D Multi-Frame HyperFrames backbone** instead of stalling or hanging. |
 

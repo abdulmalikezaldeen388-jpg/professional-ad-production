@@ -12,6 +12,9 @@ An open, reusable AI Agent Skill for producing agency-grade **social media & pro
 
 ## ✨ Key Features / أبرز المزايا
 
+- **Two Video Design Tracks (`تقسيم تصميم الفيديوهات`):**
+  1. **تصميم إعلانات (Ad Design):** Brand/app/product commercials (`9:16`, `16:9`, `1:1`, `4:5`, `15–40s`) with style frames, real brand capture, 3D UI cards, maps, `120 BPM` beat sync, and full 3-phase QA.
+  2. **فيديوهات ريلز (Reels Videos):** Vertical `<45s` creator/talking-head reels (`clip.mp4`) routed cleanly to `reel-from-clip` (cut pauses/fillers/bad takes, 0–3s hook, word-by-word captions, simple key-point motion graphics, Plan → Preview → `reel.mp4` HQ).
 - **Mandatory Phase 0 Intake Gate:** Collects brief, goal/CTA, target audience, dialect/language, duration, logo, real app/product screenshots, visual references, and audio/cost preferences **before** designing a single frame.
 - **3-Phase Quality System:**
   1. **Style Frames → OK:** Script + 3 distinct visual frames before full build.
