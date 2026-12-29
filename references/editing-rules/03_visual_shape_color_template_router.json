@@ -1,0 +1,114 @@
+{
+  "module": "visual_shape_color_template_router",
+  "shape_psychology_rules": {
+    "circle_rounded_pill": {
+      "signals": ["unity", "safety", "community", "friendliness", "continuous flow", "loop"],
+      "best_for": ["wellness", "books/reading", "social apps", "avatar frames", "CTA buttons in warm brands"],
+      "css_radius": "999px or 24px+",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1) (soft organic settle)"
+    },
+    "square_rectangle_grid": {
+      "signals": ["stability", "order", "trust", "reliability", "finance", "structure"],
+      "best_for": ["B2B/SaaS", "merchant tools", "data cards", "e-commerce catalogs", "news/explainers"],
+      "css_radius": "8px - 16px",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1) (crisp architectural stop)"
+    },
+    "triangle_diagonal_sharp": {
+      "signals": ["motion", "energy", "progress", "urgency", "innovation", "power"],
+      "best_for": ["sports", "discounts/flash sales", "automotive", "hook interrupts", "high-energy tech"],
+      "css_radius": "0px - 6px",
+      "easing": "cubic-bezier(0.87, 0, 0.13, 1) or overshoot back.out(1.4)"
+    },
+    "organic_curves_liquid": {
+      "signals": ["nature", "hydration", "purity", "creativity", "calm", "elegance"],
+      "best_for": ["water/skincare/organic food", "fashion/abaya silk", "art/poetry"],
+      "css_radius": "blob / SVG bezier wave",
+      "easing": "sine.inOut"
+    },
+    "negative_space_minimal": {
+      "signals": ["luxury", "premium price", "confidence", "editorial authority"],
+      "rule": "Keep 35%-50% empty breathing room. Clutter signals cheapness."
+    }
+  },
+  "font_pairing_router_arabic_ofl": {
+    "dir": "06_خطوط_وأيقونات/خطوط_عربية_OFL/",
+    "pairs": {
+      "modern_app_tech": { "display": "Cairo / Alexandria", "body": "IBM Plex Sans Arabic" },
+      "luxury_fashion_editorial": { "display": "El Messiri", "body": "Tajawal" },
+      "books_culture_calm": { "display": "Amiri / Aref Ruqaa", "body": "Readex Pro" },
+      "bold_reel_hook": { "display": "Lalezar / Changa", "body": "Almarai" },
+      "kufi_brand_geometric": { "display": "Reem Kufi / Noto Kufi Arabic", "body": "IBM Plex Sans Arabic" },
+      "playful_youth_food": { "display": "Lemonada", "body": "Tajawal" },
+      "long_caption_readability": { "display": "Beiruti", "body": "Harmattan" }
+    }
+  },
+  "background_and_template_router": [
+    {
+      "scenario": "Luxury / Navy & Gold / Finance / Books / High-ticket Ad (9:16)",
+      "video_bg": "02_خلفيات_متحركة_فيديو/موشن_عمودي_9x16/bg_loop_navy_gold_particles_9x16.mp4",
+      "overlay": "overlay_grain_gold_lightleak_9x16.mp4 (Screen 30%)",
+      "hyperframes_blocks": ["aurora-drift", "godrays", "logo-outro", "light-leak"],
+      "music": "lib_dark-electro-fashion.mp3 or lib_triumphant-strings-horns.mp3"
+    },
+    {
+      "scenario": "Tech / AI / Water / Health / Smart Device (9:16)",
+      "video_bg": "02_خلفيات_متحركة_فيديو/موشن_عمودي_9x16/bg_loop_aurora_teal_9x16.mp4",
+      "alt_mixkit": "3d_luminous_lines_points_rotating.mp4 | dots_lines_sphere_tech.mp4",
+      "hyperframes_blocks": ["mesh-gradient", "liquid-glass-notification", "liquid-glass-widgets", "data-chart", "ui-3d-reveal"],
+      "music": "lib_launch-pulse.mp3 or lib_deep-space-drone.mp3"
+    },
+    {
+      "scenario": "Sports / Flash Sale / Strong Hook / Urgent Promo (9:16)",
+      "video_bg": "02_خلفيات_متحركة_فيديو/موشن_عمودي_9x16/bg_loop_energy_orange_wave_9x16.mp4",
+      "alt_mixkit": "vertical_flames_black_backdrop_9x16.mp4 (Screen)",
+      "hyperframes_blocks": ["cinematic-zoom", "flash-through-white", "editorial-flash-overlay"],
+      "music": "lib_brass-808-cinematic.mp3 or nabd_music_120bpm.mp3 or lib_upbeat-pop-drive.mp3"
+    },
+    {
+      "scenario": "App UI Walkthrough / Minimal Fashion / Clean Storefront (9:16)",
+      "video_bg": "02_خلفيات_متحركة_فيديو/موشن_عمودي_9x16/bg_loop_clean_soft_light_9x16.mp4",
+      "hyperframes_blocks": ["app-showcase", "ui-3d-reveal", "lt-soft-pill", "logo-outro"],
+      "music": "trendo_bg_upbeat.mp3 or lib_soft-confident-groove.mp3"
+    },
+    {
+      "scenario": "Horizontal YouTube / Explainer / SaaS Demo (16:9)",
+      "video_bg": "02_خلفيات_متحركة_فيديو/موشن_أفقي_16x9/bg_loop_dark_tech_grid_16x9.mp4",
+      "alt_mixkit": "digital_world_map_motion.mp4 | tunnel_black_cubes_3d.mp4",
+      "hyperframes_blocks": ["data-chart", "lt-clean-bar", "lt-neon-border", "yt-lower-third"],
+      "music": "lib_minimal-focused-pulse.mp3"
+    },
+    {
+      "scenario": "Track 2 Talking-Head Reels Captions & B-Roll (9:16)",
+      "video_bg": "Keep real speaker video; overlay grain/lightleak sparingly @ 15-20%",
+      "hyperframes_blocks": ["mk-callout-highlight", "caption-editorial-emphasis", "caption-clip-wipe", "lt-soft-pill"],
+      "ai_video_pack": "ai_video_33_caption_styles_MIT.zip (enforce dir=rtl, letter-spacing=0)",
+      "music": "lib_minimal-focused-pulse.mp3 | lib_soft-confident-groove.mp3 | lib_warm-light-guitar-beat.mp3"
+    },
+    {
+      "scenario": "External NLE Editing (AE / Premiere / DaVinci / FCP)",
+      "pack": "قوالب_مونتاج_Mixkit_10_AE_PR_DR_FCP.zip",
+      "routing": {
+        "3d_reveal": "AE_animated_3d_reveal_561.zip",
+        "titles": "AE_cinematic_text_lines_567.zip | AE_bouncing_text_title_748.zip",
+        "lower_third": "PR_bold_lower_third_312.zip | DR_animated_line_lower_third_677.zip",
+        "audio_viz": "PR_boxed_audio_visualizer_538.zip",
+        "slideshow": "PR_city_slideshow_524.zip",
+        "ig_story": "DR_basic_story_template_703.zip",
+        "transition": "DR_distort_twist_transition_743.zip",
+        "app_promo": "FC_app_shape_promo_731.zip"
+      }
+    },
+    {
+      "scenario": "Libyan Regional / Delivery Map Visualization",
+      "asset": "09_أصول_وكود_المشاريع_السابقة -> trendo/libya_map.json (NEVER hand-draw Libya SVG!)"
+    }
+  ],
+  "typography_and_motion_anti_patterns": [
+    "NEVER apply CSS letter-spacing != 0 to Arabic text (breaks ligature shaping).",
+    "NEVER animate Arabic letters one by one (use word-by-word or line-by-line).",
+    "NEVER put opaque boxes behind captions by default; keep text fluid/borderless unless contrast < 4.5:1.",
+    "Make text interactive (scale pop, color highlight active word, gentle kinetic shift) rather than static fade.",
+    "NEVER split Arabic logo wordmark during animation — animate as one unified lockup.",
+    "NEVER leave screen frozen > 0.8s without micro-motion (parallax, drift, breathing scale, or caption sync)."
+  ]
+}

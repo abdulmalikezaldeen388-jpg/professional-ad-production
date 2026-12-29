@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "AI-executable video editing & motion design decision system paired with the Google Drive 'خامات' library.",
+  "language_target": "ar (RTL) + bilingual brand names",
+  "updated_at": "2026-12-29",
+  "drive_library": {
+    "root_name": "خامات",
+    "root_id": "1mOXXvhw_w3HVt2VTFD6NyhVxb3S1mygY",
+    "root_url": "https://drive.google.com/drive/folders/1mOXXvhw_w3HVt2VTFD6NyhVxb3S1mygY",
+    "folders": {
+      "01_images_and_safezones": "1LJDam6k5VW7V_DhEJLefEKJDWZ9LGA8t",
+      "02_animated_video_backgrounds": "1uV161VOw17UOIwuW-5lL3ZBzgAz_DsVb",
+      "03_sfx": "13SD_egtliCCs9kLUGZToSWnHITNcsJXT",
+      "04_music": "15XZwXc3BHZmjOTd_pvJehlkf5izjwXpy",
+      "05_templates_motion_skills": "1mOF1it21JhenKXRgT2QKr-SGg7r7kHVj",
+      "06_fonts_icons": "1GFHVVcZZWUK3lhx2zfZQFPgShJTfWUV8",
+      "07_human_guides": "1hxj0vwNecJFUFpd_buG6wCnWM31eIXDd",
+      "08_ai_knowledge_base": "1CcDbD_sJorASm4X6cdG43XqwA0X3FGQq",
+      "09_legacy_project_audio_code": "1PANiWp2VR1JHRuaAGXWaavdHlgvX6TXY"
+    }
+  },
+  "tracks": {
+    "track_1_ad_design": {
+      "skill": "professional-ad-production",
+      "use_when": [
+        "product launch",
+        "app promo",
+        "commercial",
+        "brand campaign",
+        "offer ad"
+      ],
+      "typical_duration_sec": [
+        15,
+        45
+      ],
+      "primary_aspect": "1080x1920 (9:16)",
+      "secondary_aspects": [
+        "1920x1080 (16:9)",
+        "1080x1080 (1:1)"
+      ]
+    },
+    "track_2_reels": {
+      "skill": "reel-from-clip",
+      "use_when": [
+        "talking head clip",
+        "raw footage",
+        "podcast highlight",
+        "educational reel",
+        "UGC"
+      ],
+      "typical_duration_sec": [
+        15,
+        45
+      ],
+      "primary_aspect": "1080x1920 (9:16)"
+    }
+  },
+  "read_order_for_ai": [
+    "00_AI_INDEX.json",
+    "05_AI_EDITING_PLAYBOOK.md",
+    "04_pacing_hook_retention_rules.json",
+    "02_transition_and_cut_grammar.json",
+    "01_sound_decision_rules.json",
+    "03_visual_shape_color_template_router.json"
+  ],
+  "hard_invariants": {
+    "arabic_dir": "rtl",
+    "arabic_letter_spacing": "0",
+    "arabic_animation_unit": "word_or_line_never_single_letter",
+    "arabic_logo_integrity": "single_unbroken_lockup",
+    "max_fonts_per_video": 2,
+    "max_palette_colors_per_video": 3,
+    "caption_bg_box": "borderless_unless_wcag_contrast_lt_4_5",
+    "wcag_contrast_min_ratio": 4.5,
+    "loudness_integrated_lufs": -14.0,
+    "true_peak_ceiling_dbtp": -1.0,
+    "tts_forbidden": [
+      "kokoro"
+    ],
+    "whisper_arabic_flags": "--model small --lang ar",
+    "never_use_en_whisper_for_arabic": true,
+    "two_phase_gate": "phase1_build_no_direct_final_render -> phase2_audit_and_fix -> render_final_hq"
+  }
+}

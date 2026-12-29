@@ -1,0 +1,133 @@
+{
+  "module": "transition_and_cut_grammar",
+  "sources": [
+    "Walter Murch — In the Blink of an Eye (Rule of Six)",
+    "Sergei Eisenstein — Five Methods of Montage",
+    "Creative Hut Academy — Cuts and Transitions (Nov 2026)"
+  ],
+  "walter_murch_rule_of_six_weights": {
+    "description": "When deciding WHERE to cut, evaluate in strict descending priority. Never sacrifice higher weight for lower weight continuity.",
+    "priority_order": [
+      { "rank": 1, "criterion": "emotion", "weight_pct": 51, "ai_check": "Does the cut hit the intended feeling/reaction shift?" },
+      { "rank": 2, "criterion": "story", "weight_pct": 23, "ai_check": "Does the next frame advance the claim, problem, proof, or CTA?" },
+      { "rank": 3, "criterion": "rhythm", "weight_pct": 10, "ai_check": "Does the cut feel musically on-beat / tight with speech cadence?" },
+      { "rank": 4, "criterion": "eye_trace", "weight_pct": 7, "ai_check": "Is the focal point near the same screen region as prior shot?" },
+      { "rank": 5, "criterion": "two_d_plane", "weight_pct": 5, "ai_check": "Are framing, safe margins, and screen direction consistent?" },
+      { "rank": 6, "criterion": "three_d_space", "weight_pct": 4, "ai_check": "Physical continuity / 180-degree rule (lowest priority)." }
+    ]
+  },
+  "eisenstein_montage_modes": {
+    "metric": "Cut strictly on fixed musical bar/beat interval (e.g. every 2 beats @ 120BPM = 1.0s). Use for product montages & card showcases.",
+    "rhythmic": "Cut driven by motion speed inside frame (hand swipe, footstep, bottle slam). Use for action/sports.",
+    "tonal": "Sequence shots by matching lighting/color/mood (cool calm -> warm triumphant). Use for luxury/emotional brands.",
+    "overtonal": "Combine metric + rhythmic + tonal peaking into climax drop. Use for hero product launch films.",
+    "intellectual": "Juxtapose two contrasting shots to imply concept (Kuleshov effect: empty shop -> full phone orders). Use for problem->solution ad hooks."
+  },
+  "transition_decision_matrix": [
+    {
+      "id": "hard_cut",
+      "default": true,
+      "duration_frames_30fps": 0,
+      "use_when": ["80%+ of all cuts", "talking-head sentence pacing", "angle changes", "clear next idea"],
+      "avoid_when": ["identical camera framing causing accidental jump cut unless intentional"],
+      "paired_sfx": "NONE (or quiet impact ONLY if paired with zoom punch-in)",
+      "template_ref": null
+    },
+    {
+      "id": "j_cut",
+      "duration_frames_30fps": "audio leads video by 6 to 45 frames (0.2s - 1.5s)",
+      "use_when": ["pulling viewer forward into new scene", "starting next VO hook over closing visual", "hiding scene seam"],
+      "avoid_when": ["comedic deadpan beat requiring strict silence before visual"],
+      "paired_sfx": "riser optional",
+      "template_ref": null
+    },
+    {
+      "id": "l_cut",
+      "duration_frames_30fps": "audio trails into next shot by 6 to 36 frames (0.2s - 1.2s)",
+      "use_when": ["B-roll cutaway over speaker voice", "app UI proof shown while VO finishes sentence"],
+      "avoid_when": ["next scene requires completely distinct topic & hard reset"],
+      "paired_sfx": "NONE",
+      "template_ref": null
+    },
+    {
+      "id": "match_cut_graphic_or_action",
+      "duration_frames_30fps": 0,
+      "use_when": ["continuous brand story / one-take illusion", "shared shape (book->phone, circle->logo)", "cut MID-motion"],
+      "avoid_when": ["shapes/motion vectors conflict across the cut"],
+      "paired_sfx": "whoosh_soft or whoosh_gold (peak on mid-motion frame)",
+      "template_ref": "cinematic-zoom"
+    },
+    {
+      "id": "jump_cut",
+      "duration_frames_30fps": 0,
+      "use_when": ["Track 2 Reels: removing pauses, breaths, fillers", "showing impatience/restlessness/time-skip"],
+      "avoid_when": ["luxury calm brand film (feels rushed/cheap)"],
+      "paired_sfx": "NONE (optionally micro punch-in 1.0 -> 1.08 scale to disguise)",
+      "template_ref": null
+    },
+    {
+      "id": "cross_cut_accelerating",
+      "duration_frames_30fps": 0,
+      "use_when": ["building tension between problem & solution or two parallel actors", "PROGRESSIVELY shorten shot durations toward climax"],
+      "avoid_when": ["no distinct visual color/direction coding between A and B strands"],
+      "paired_sfx": "riser spanning final 3 cuts into drop",
+      "template_ref": null
+    },
+    {
+      "id": "flash_through_white",
+      "duration_frames_30fps": "6 to 14 frames",
+      "use_when": ["reveal/transformation", "entering app light UI", "high-energy ad chapter break", "beat drop peak"],
+      "avoid_when": ["repeated more than 2-3 times per 30s ad"],
+      "paired_sfx": "camera_flash or impact_soft + whoosh_fast",
+      "template_ref": "flash-through-white | editorial-flash-overlay"
+    },
+    {
+      "id": "light_leak_overlay",
+      "duration_frames_30fps": "15 to 30 frames (Screen blend 25%-45%)",
+      "use_when": ["luxury fashion, books, warm lifestyle, nostalgic memory bridge"],
+      "avoid_when": ["clinical tech/data tutorials"],
+      "paired_sfx": "whoosh_gold or whoosh_airy",
+      "template_ref": "light-leak | overlay_grain_gold_lightleak_9x16.mp4"
+    },
+    {
+      "id": "cinematic_zoom_whip",
+      "duration_frames_30fps": "8 to 15 frames",
+      "use_when": ["major location/topic jump", "kinetic promo ad hook->body transition"],
+      "avoid_when": ["calm reading/education Reels"],
+      "paired_sfx": "whoosh_fast (peak on mid-blur frame)",
+      "template_ref": "cinematic-zoom"
+    },
+    {
+      "id": "dissolve_short_or_long",
+      "duration_frames_30fps": "short=6-12f (soft cut), standard=24-48f (time passing)",
+      "use_when": ["time passage", "day->night", "dream/memory", "calm poetic transition"],
+      "avoid_when": ["fast high-energy ad body (kills momentum)"],
+      "paired_sfx": "whoosh_soft (optional) or silence",
+      "template_ref": "ripple-waves (only for dream/water themes)"
+    },
+    {
+      "id": "glitch_cut",
+      "duration_frames_30fps": "4 to 10 frames (0.13s-0.33s)",
+      "use_when": ["problem/error state, tech/cyber/AI disrupt hook, pattern interrupt"],
+      "avoid_when": ["luxury/family/medical/fashion elegance"],
+      "paired_sfx": "glitch (peak @ 0.2s before cut)",
+      "template_ref": "tv_glitch_texture_overlay.mp4"
+    },
+    {
+      "id": "fade_to_black",
+      "duration_frames_30fps": "18 to 36 frames",
+      "use_when": ["END of video/act ONLY"],
+      "avoid_when": ["mid-video (triggers viewer 'video ended' scroll-away!)"],
+      "paired_sfx": "logo_reveal tail fade",
+      "template_ref": "logo-outro"
+    },
+    {
+      "id": "wipe_or_mask_reveal",
+      "duration_frames_30fps": "10 to 20 frames",
+      "use_when": ["stylized brand system (USE CONSISTENTLY, never randomly once)", "invisible wipe behind moving object"],
+      "avoid_when": ["single orphaned wipe in an otherwise plain-cut edit"],
+      "paired_sfx": "swipe_ui or whoosh_fast",
+      "template_ref": "lt-mask-reveal | DR_distort_twist_transition_743.zip"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "module": "sound_decision_rules",
+  "sources": [
+    "PremiereCopilot empirical measurement of 1,265+ whooshes/impacts/risers (Dec 27, 2026)",
+    "Bounce Color transition sound job framework (Nov 2026)",
+    "TikTok/Reels/YouTube 2026 LUFS & mobile mono-speaker mixing standards"
+  ],
+  "sound_job_gate": {
+    "rule": "BEFORE placing any SFX, classify the single job of the cut. If job == 'none' or music/dialogue already supplies the cue, OMIT SFX.",
+    "decision_map": {
+      "visible_camera_or_element_movement": "whoosh_or_swipe",
+      "anticipation_before_reveal_or_drop": "riser",
+      "punctuate_arrival_slam_or_title_land": "impact_or_hit",
+      "ui_tap_button_toggle_or_card_pop": "click_tap_pop_tick",
+      "payment_order_success_notification": "ding_or_chime",
+      "digital_corruption_rgb_split_cut": "glitch",
+      "camera_flash_freeze_frame_snapshot": "shutter_or_flash_sfx",
+      "sustained_mood_across_multiple_cuts": "drone_or_music_bed_continuous",
+      "dialogue_angle_change_or_normal_sentence_cut": "SILENCE_NO_SFX"
+    }
+  },
+  "waveform_alignment_math": {
+    "critical_bug_to_avoid": "NEVER align file_start == cut_time for whooshes/risers/camera sounds. Typical whoosh peaks at ~0.9s (27f @ 30fps late if placed at file start).",
+    "formula": "sfx_start_sec = cut_time_sec - measured_peak_offset_sec",
+    "riser_formula": "riser_start_sec = reveal_time_sec - climb_end_offset_sec",
+    "peak_offset_medians_fallback": {
+      "whoosh_fast": { "peak_sec": 0.7, "frames_30fps": 21, "frames_25fps": 18, "use": "whip pan, fast slide, card rush" },
+      "whoosh_soft": { "peak_sec": 0.9, "frames_30fps": 27, "frames_25fps": 23, "use": "cross dissolve, slow push, airy move" },
+      "impact_hit": { "peak_sec": 0.1, "frames_30fps": 3, "frames_25fps": 2, "use": "title slam, punch-in, 0% offer, beat drop" },
+      "riser": { "peak_sec": 1.8, "frames_30fps": 54, "frames_25fps": 45, "iqr_sec": [1.2, 2.7], "use": "build before logo reveal or drop; align END OF CLIMB to cut" },
+      "glitch": { "peak_sec": 0.2, "frames_30fps": 6, "frames_25fps": 5, "use": "RGB split, digital cut, tech disrupt" },
+      "camera_flash": { "peak_sec": 0.6, "frames_30fps": 18, "frames_25fps": 14, "use": "freeze frame, screenshot flash, photo reveal" },
+      "pop_tick": { "peak_sec": 0.2, "frames_30fps": 6, "frames_25fps": 5, "use": "icon pop, word pop, counter tick" }
+    },
+    "tail_trim_rule": "Trim SFX tail with 120ms fade-out once RMS drops below 10% of peak amplitude so dead air never masks next VO line.",
+    "offset_tolerance": "Peak on cut (0f) for crisp snap, or +1 to +2 frames after cut for softer feel.",
+    "python_peak_detector": "Compute 50ms sliding RMS on decoded PCM; peak_offset_sec = argmax(rms) * hop_sec."
+  },
+  "mix_and_master_targets": {
+    "final_integrated_lufs": -14.0,
+    "true_peak_max_dbtp": -1.0,
+    "loudness_range_lu": [4.0, 9.0],
+    "mono_check_mandatory": true,
+    "stereo_width_max": 1.3,
+    "sample_rate_hz": 48000,
+    "aac_bitrate": "192k",
+    "channels": {
+      "voiceover": {
+        "hpf_hz": 80,
+        "subtractive_eq": "cut 200-400Hz mud (-2dB), de-ess 6-8kHz (-2 to -3dB)",
+        "compression": { "ratio": "3:1 to 4:1", "attack_ms": 8, "release_ms": 80, "gr_db": "3-4dB" },
+        "relative_target": "anchor at 0dB reference (dialogue loudest steady element)"
+      },
+      "music_bed": {
+        "hpf_hz": 50,
+        "eq_carve": "shelf -3dB @ 8-12kHz; dip -2dB @ 1.5-3.5kHz during VO",
+        "gain_under_vo_reels_db": [-19, -16],
+        "gain_under_vo_ads_db": [-18, -14],
+        "gain_silent_sections_or_outro_db": [-10, -6],
+        "reels_rule": "Prefer steady 'quiet-bed' tracks with zero drops/risers so voice dominates."
+      },
+      "sfx_gain_db_relative_to_vo": {
+        "impact_deep_or_drop": [-12, -8],
+        "logo_reveal": [-11, -9],
+        "payment_ding_or_cta": [-12, -10],
+        "riser": [-14, -11],
+        "whoosh_fast_or_gold": [-14, -10],
+        "whoosh_airy_soft": [-16, -13],
+        "pop_click_tap_swipe": [-16, -12],
+        "tick_counter": [-20, -16],
+        "sparkle": [-16, -14]
+      }
+    },
+    "sfx_overuse_guardrail": "If viewer notices the whoosh before noticing the new shot, lower SFX gain by 3-6 dB or delete it."
+  },
+  "library_asset_mapping": {
+    "quick_picks_dir": "03_أصوات_ومؤثرات_SFX/مختارات_سريعة/",
+    "cues": {
+      "luxury_transition": "whoosh_gold.mp3",
+      "fast_transition": "whoosh_fast.mp3",
+      "soft_enter": "whoosh_airy.mp3",
+      "hook_slam": "impact_deep.mp3",
+      "stat_land": "impact_soft.mp3",
+      "pre_drop_build": "riser.mp3",
+      "gold_shine": "sparkle.mp3",
+      "payment_success": "payment_ding.wav",
+      "notification_soft": "ping.mp3",
+      "task_complete": "chime_done.mp3",
+      "brand_outro": "logo_reveal.mp3",
+      "ui_pop": "pop_glass.mp3",
+      "playful_pop": "pop.mp3",
+      "ui_click": "click_ui.wav",
+      "phone_tap": "tap.wav",
+      "card_swipe": "swipe_ui.mp3",
+      "book_page": "page_turn.mp3",
+      "counter_tick": "tick_soft.mp3"
+    },
+    "bulk_archives": {
+      "ui_936_cc0": "uisfx_936_CC0_sounds.zip",
+      "montage_110_cc0": "bart_mg_cc0_sfx_pack.zip",
+      "ui_51_wav_cc0": "kenney_ui_51_wavs_CC0.zip",
+      "general_287": "video_sfx_full_pack.zip",
+      "synth_44_mit": "ai_video_synth_sfx_MIT.zip"
+    },
+    "music_by_mood": {
+      "reels_talking_head_calm": "lib_minimal-focused-pulse.mp3 (86 BPM, quiet-bed)",
+      "reels_business_tips": "lib_soft-confident-groove.mp3 (92 BPM, quiet-bed)",
+      "reels_lifestyle_warm": "lib_warm-light-guitar-beat.mp3 (90 BPM, quiet-bed)",
+      "books_study_cozy": "lib_chillhop-bed.mp3 | lib_jazzhop-lofi.mp3 | aura_bg_clear_air.mp3",
+      "saas_app_product_launch": "lib_launch-pulse.mp3",
+      "fashion_luxury_dark": "lib_dark-electro-fashion.mp3",
+      "epic_brand_reveal_finale": "lib_triumphant-strings-horns.mp3",
+      "high_energy_promo_retail": "lib_upbeat-pop-drive.mp3 | trendo_bg_upbeat.mp3",
+      "sports_fast_120bpm": "nabd_music_120bpm.mp3 (drop @ 13.0s)",
+      "bold_commercial_hook": "lib_brass-808-cinematic.mp3",
+      "story_testimonial": "lib_founder-story-bed.mp3",
+      "tech_mystery_ai": "lib_deep-space-drone.mp3"
+    }
+  }
+}

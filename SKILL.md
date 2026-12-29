@@ -15,7 +15,17 @@ file_names:
   - references/arabic-motion-rules.md
   - references/phase2-audit-checklist.md
   - references/audio-and-cost-policy.md
+  - references/smart-workflow-blueprint.md
+  - references/khamat-library-and-sfx.md
+  - references/editing-rules/00_AI_INDEX.json
+  - references/editing-rules/01_sound_decision_rules.json
+  - references/editing-rules/02_transition_and_cut_grammar.json
+  - references/editing-rules/03_visual_shape_color_template_router.json
+  - references/editing-rules/04_pacing_hook_retention_rules.json
+  - references/editing-rules/05_AI_EDITING_PLAYBOOK.md
   - scripts/ad_studio_cli.py
+  - scripts/auto_sfx_mixer.py
+  - scripts/sfx_peak_align.py
   - scripts/freellm_helper.py
 ---
 
@@ -113,18 +123,21 @@ python3 scripts/ad_studio_cli.py init-project \
      --country Libya --cities ./my-ad/cities.json \
      --output ./my-ad/project/assets/country_map.json
    ```
-4. **Broadcast Audio Mix (`-14 LUFS`, `-1.5 dBTP`, RMS-ducked music):**
-   ```bash
-   python3 scripts/ad_studio_cli.py mix-audio \
-     --voice ./my-ad/project/assets/voice_clean.wav \
-     --music ./my-ad/project/assets/music/bg.mp3 \
-     --sfx-cues ./my-ad/sfx_cues.json \
-     --duration 25.0 \
-     --wav-out ./my-ad/project/assets/audio_mix.wav \
-     --mp3-out ./my-ad/project/assets/audio_mix.mp3 \
-     --output ./my-ad/transcript/mix_meta.json
-   ```
+4. **Broadcast Audio Mix (`-14 LUFS`, `-1.0 dBTP`, peak-aligned SFX + RMS-ducked music):**
+   - Prefer `scripts/auto_sfx_mixer.py` (reads semantic `job` cues from `references/editing-rules/01_sound_decision_rules.json`, runs the Sound-Job Gate, aligns SFX waveform **peaks** via `50ms RMS` instead of file starts, aligns risers' climb end to the reveal, trims dead tails, ducks music `-15.5 dB` ads / `-17.5 dB` reels, and runs 2-pass `loudnorm` with mono check):
+     ```bash
+     python3 scripts/auto_sfx_mixer.py \
+       --cues ./my-ad/sfx_cues.json --duration 25.0 --mode ads \
+       --voice ./my-ad/project/assets/voice_clean.wav \
+       --music ./my-ad/project/assets/music/bg.mp3 \
+       --sfx-dir ./my-ad/project/assets/sfx \
+       --out-wav ./my-ad/project/assets/audio_mix.wav \
+       --out-mp3 ./my-ad/project/assets/audio_mix.mp3 \
+       --report ./my-ad/transcript/mix_meta.json
+     ```
+   - Alternatively use `scripts/ad_studio_cli.py mix-audio` when explicit per-cue timestamps are already peak-aligned.
 5. **Build HyperFrames Composition (`index.html`):**
+   - **Reuse `خامات` & AI Editing Rules first:** Consult `references/khamat-library-and-sfx.md` and `references/editing-rules/` (`00_AI_INDEX.json`, `02_transition_and_cut_grammar.json` for Murch Rule of Six & cut matrix, `03_visual_shape_color_template_router.json` for shape psychology/font pairings/loops, `04_pacing_hook_retention_rules.json` for 0–3s hooks & BPM cut cadence).
    - **Measure first, never guess coordinates:** Overlay a quick `100–200px` coordinate grid + safe-zone lines (`14%` top / `35%` bottom when required / `6%` sides) on hero/exploded keyframes before placing SVG leader lines, 3D UI cards, or headlines so faces, LEDs, and caps stay unobstructed.
    - **2.5D Multi-Frame Fallback (`$0`):** When AI video APIs are unavailable/capped, pair pixel-aligned keyframes with GSAP `clip-path` wave wipes (e.g. `real → 2D → real`), continuous vortex zoom/rotation, deterministic seeded particles (no `Math.random()`), and magnetic scale-snaps. Always feather scrims (`0 → max → 0`) and masked edges so zero hard seams appear.
    - **Voice-locked & Arabic-safe:** Lock every transition, card pop, tap ripple, and map ping to Whisper's exact word timestamps. Apply every rule in `references/arabic-motion-rules.md` — **borderless flowing text** (soft scrims/shadows only for contrast), **interactive kinetic whole-word motion**, `letter-spacing: 0`, unbroken vector Arabic logos (never trust AI-generated Arabic text inside images!), **no duplicate bottom captions** on scenes whose hero kinetic type already displays the VO verbatim, and `--accent-dark` / deeper CTA gradients for WCAG AA.
@@ -171,6 +184,8 @@ Follow every item in `references/phase2-audit-checklist.md`:
 | `mix-audio` | RMS-ducked music + SFX cues → `-14 LUFS` | `--voice`, `--music`, `--sfx-cues`, `--duration`, `--wav-out`, `--output` |
 | `country-map` | Natural Earth 1:50m GeoJSON → SVG paths | `--country`, `--cities`, `--width`, `--height`, `--output` |
 | `verify-mp4` | `ffprobe` + `ebur128` + 12-frame strip + thumb | `--mp4`, `--out-dir`, `--output` |
+| `auto_sfx_mixer.py` | Sound-Job Gate + 50ms RMS peak-aligned SFX + ducking + 2-pass `-14 LUFS` / `-1.0 dBTP` | `--cues`, `--duration`, `--mode`, `--voice`, `--music`, `--sfx-dir`, `--out-wav`, `--out-mp3`, `--report` |
+| `sfx_peak_align.py` | Measure 50ms RMS peak offset & 10% tail trim point for any SFX file | `<audio_file ...>` |
 | `freellm_helper.py` | Optional FreeLLMAPI `/v1` router (`models`, `chat`, `image`) | `--env-file`, `--model`, `--max-tokens`, `--size`, `--image-out`, `--output` |
 
 > **FreeLLMAPI Sidecar Tip:** Use `scripts/freellm_helper.py` (pointing to a local `http://127.0.0.1:3001` FreeLLMAPI container) for zero-cost hook drafts, secondary proofreading, and concept background images (`--max-tokens 900+` for reasoning models like `kilo-auto`). Keep `Gemini 3.8 Flash TTS` or `Edge TTS` for Arabic voiceover — never rely on unverified keyless `/v1/audio/speech` for Arabic narration.

@@ -38,11 +38,15 @@ professional-ad-production/
 │   └── intake-template.md               # Phase 0 mandatory user intake form (AR + EN)
 ├── references/
 │   ├── smart-workflow-blueprint.md      # Decision flowchart, incomplete-prompt resolver & token-lean guide
+│   ├── khamat-library-and-sfx.md        # Google Drive 'خامات' IDs (folders 01–09) & auto_sfx_mixer guide
+│   ├── editing-rules/                   # AI-executable JSON rules (00..05): SFX, cuts, shapes, pacing
 │   ├── arabic-motion-rules.md           # RTL, fonts, tashkeel, contrast & Whisper ar rules
 │   ├── phase2-audit-checklist.md        # Complete Phase 2 technical/visual/linguistic checklist
 │   └── audio-and-cost-policy.md         # Voiceover priority, EQ/ducking, probes & paid-API policy
 └── scripts/
     ├── ad_studio_cli.py                 # Reusable multi-command CLI toolkit (no hardcoded secrets)
+    ├── auto_sfx_mixer.py                # Peak-aligned SFX mixer + ducking + 2-pass -14 LUFS masterer
+    ├── sfx_peak_align.py                # 50ms RMS waveform peak-offset & tail-trim analyzer
     └── freellm_helper.py                # Optional FreeLLMAPI /v1 helper (hooks, copy QA, images)
 ```
 
@@ -111,6 +115,16 @@ python3 scripts/ad_studio_cli.py mix-audio \
 python3 scripts/ad_studio_cli.py verify-mp4 \
   --mp4 ./renders/ad_final.mp4 --out-dir ./renders/verify \
   --output ./renders/verify/report.json
+
+# 7. Auto peak-aligned SFX mixer (Sound-Job Gate + 50ms RMS peak alignment + -14 LUFS / -1.0 dBTP)
+python3 scripts/auto_sfx_mixer.py \
+  --cues ./sfx_cues.json --duration 25.0 --mode ads \
+  --voice ./assets/voice_clean.wav --music ./assets/music/bg.mp3 \
+  --sfx-dir ./assets/sfx --out-wav ./assets/audio_mix.wav \
+  --out-mp3 ./assets/audio_mix.mp3 --report ./transcript/mix_report.json
+
+# 8. Inspect any SFX file's true peak offset & tail trim point
+python3 scripts/sfx_peak_align.py ./assets/sfx/whoosh_gold.mp3 ./assets/sfx/riser.mp3
 ```
 
 ---

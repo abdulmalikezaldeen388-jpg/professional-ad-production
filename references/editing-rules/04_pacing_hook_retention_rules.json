@@ -1,0 +1,63 @@
+{
+  "module": "pacing_hook_retention_rules",
+  "first_3_seconds_hook_rules": {
+    "goal": "Stop scroll in 0.0s - 3.0s BEFORE logo or slow intro.",
+    "mandatory": [
+      "Strongest visual or outcome FIRST (never fade up from black or show logo intro at 0s).",
+      "On-screen Arabic kinetic headline readable MUTED (assume sound-off scrolling).",
+      "Motion starts at frame 0 (no static hold > 0.3s at opening)."
+    ],
+    "six_hook_families": {
+      "problem_pain": "Ask directly about frustration (e.g. 'تعبت من اللف على المحلات؟').",
+      "result_first": "Show final payoff/proof at 0.0s then rewind to how.",
+      "pattern_interrupt": "Unexpected visual scale slam, sound impact, or color invert.",
+      "bold_stat_offer": "Huge numeral slam ('0% عمولة', '18°C') paired with impact_deep.",
+      "curiosity_gap": "Tease incomplete answer resolved at 75%-90% mark.",
+      "contrast_before_after": "Split or rapid A/B comparison (Kuleshov effect)."
+    },
+    "ab_testing_rule": "Test new 0-3s hooks ONLY; keep body & CTA constant."
+  },
+  "bpm_and_shot_duration_formulas": {
+    "sec_per_beat": "60 / bpm",
+    "sec_per_bar_4_4": "240 / bpm",
+    "target_cut_cadence_sec": {
+      "track_1_high_energy_ad_hook": [0.8, 1.5],
+      "track_1_ad_body": [1.8, 3.2],
+      "track_1_luxury_editorial_ad": [2.5, 4.5],
+      "track_1_outro_cta_hold": [2.5, 4.0],
+      "track_2_reels_talking_head_jumpcuts": [1.5, 4.0],
+      "b_roll_insert_duration": [1.0, 2.5],
+      "breathing_contrast_rule": "Do NOT keep every cut hyper-fast. Alternate fast montage (1s) with calm proof hold (2.5-3.5s) to prevent viewer fatigue."
+    },
+    "example_bpm_grids": {
+      "90_bpm": { "beat_s": 0.667, "half_bar_s": 1.333, "bar_s": 2.667 },
+      "105_bpm": { "beat_s": 0.571, "half_bar_s": 1.143, "bar_s": 2.286 },
+      "120_bpm": { "beat_s": 0.500, "half_bar_s": 1.000, "bar_s": 2.000 }
+    },
+    "caption_pacing": {
+      "words_per_cue_max_arabic": 5,
+      "min_display_sec": 0.7,
+      "sync_source": "whisper-transcribe --model small --lang ar"
+    }
+  },
+  "structure_blueprints": {
+    "track_1_ad_20_to_30s": [
+      { "slot": "01_hook", "pct": [0, 12], "goal": "stop scroll + pain/result + kinetic title + muted-readable text" },
+      { "slot": "02_brand_bridge", "pct": [12, 26], "goal": "introduce brand/product hero + core promise" },
+      { "slot": "03_value_montage", "pct": [26, 62], "goal": "2-4 rapid visual proof beats (features/UI/categories on beat)" },
+      { "slot": "04_trust_or_offer", "pct": [62, 82], "goal": "real offer/map/guarantee (NO invented numbers!)" },
+      { "slot": "05_cta_outro", "pct": [82, 100], "goal": "unified logo + single CTA + URL/handle + seamless loop hint" }
+    ],
+    "track_2_reel_under_45s": [
+      { "slot": "01_hook_0_3s", "goal": "cut dead air; huge borderless hook title + subtle pop/whoosh" },
+      { "slot": "02_tightened_body", "goal": "strip pauses > 0.35s, fillers, bad takes; add punch-in zoom (1.0->1.08) on emphasis; word-by-word RTL captions" },
+      { "slot": "03_key_point_graphics", "goal": "1 simple motion graphic per key point (icon/stat/callout) — do NOT clutter" },
+      { "slot": "04_payoff_cta", "goal": "concise takeaway + subtle save/follow cue" }
+    ]
+  },
+  "safe_zones_px": {
+    "9x16_1080x1920": { "top_avoid": 210, "bottom_avoid": 340, "right_ui_avoid": 140, "left_pad": 64, "overlay_png": "01_صور_وخلفيات_ثابتة/مناطق_آمنة_سوشيال/safezone_9x16_reels_tiktok_shorts.png" },
+    "16x9_1920x1080": { "margin_x": 96, "margin_y": 64, "overlay_png": "01_صور_وخلفيات_ثابتة/مناطق_آمنة_سوشيال/safezone_16x9_youtube.png" },
+    "1x1_1080x1080": { "margin": 72, "overlay_png": "01_صور_وخلفيات_ثابتة/مناطق_آمنة_سوشيال/safezone_1x1_feed.png" }
+  }
+}
